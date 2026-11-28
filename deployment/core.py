@@ -64,16 +64,45 @@ class Prediction:
     contributions: list[tuple[str, float]] = field(default_factory=list)
 
 
-def load_model():
+@dataclass
+class LoadedModel:
+    """The trained booster plus the slice of trees to score with.
+
+    `scripts/03_xgboost.py` trains an `XGBRegressor` with early stopping, and
+    its `predict` uses only the trees up to `best_iteration` — which is what
+    the reported metrics were measured with. A bare `Booster.predict` would use
+    every tree it kept on past that point and give different, worse numbers, so
+    the iteration range is carried alongside the booster and applied to both
+    predictions and contributions.
+    """
+
+    booster: object
+    iteration_range: tuple[int, int]
+
+    def predict(self, matrix, pred_contribs: bool = False):
+        return self.booster.predict(
+            matrix, iteration_range=self.iteration_range, pred_contribs=pred_contribs
+        )
+
+
+def load_model() -> LoadedModel:
+    """Load the trained model without needing scikit-learn at run time.
+
+    Loading through the scikit-learn wrapper would make scikit-learn a runtime
+    dependency of the deployed app; `Booster.load_model` reads the same file.
+    """
     import xgboost as xgb
 
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
             f"No trained model at {MODEL_PATH}. Run `python scripts/03_xgboost.py` first."
         )
-    model = xgb.XGBRegressor()
-    model.load_model(str(MODEL_PATH))
-    return model
+    booster = xgb.Booster()
+    booster.load_model(str(MODEL_PATH))
+
+    best = booster.attributes().get("best_iteration")
+    end = int(best) + 1 if best is not None else booster.num_boosted_rounds()
+    return LoadedModel(booster=booster, iteration_range=(0, end))
 
 
 def load_error_buckets() -> dict[str, float]:
@@ -219,10 +248,9 @@ def predict(
 
     try:
         features = np.hstack([drug_feat(smiles), prot_feat(residues)]).reshape(1, -1)
-        pkd = float(model.predict(features)[0])
-        contributions = model.get_booster().predict(
-            xgb.DMatrix(features), pred_contribs=True
-        )[0]
+        matrix = xgb.DMatrix(features)
+        pkd = float(model.predict(matrix)[0])
+        contributions = model.predict(matrix, pred_contribs=True)[0]
     except Exception as error:  # keep the interface alive on anything unforeseen
         raise InvalidInput(
             f"The model could not score this input ({type(error).__name__}). "
