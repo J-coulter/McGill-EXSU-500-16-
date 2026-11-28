@@ -1,0 +1,9 @@
+# Theme for the Section 5.3 demonstration interface (deployment/streamlit_app.py).
+[theme]
+primaryColor = "#1d4ed8"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f4f6"
+textColor = "#111827"
+
+[browser]
+gatherUsageStats = false
