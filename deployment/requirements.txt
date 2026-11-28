@@ -1,0 +1,6 @@
+# Pinned to the versions the deployed interface was verified against.
+streamlit==1.52.2
+xgboost==3.4.1
+rdkit==2026.9.2
+numpy==2.5.3
+pandas==3.0.5
