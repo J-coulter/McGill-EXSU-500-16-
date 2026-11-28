@@ -1,101 +1,46 @@
-"""Feature extraction shared by training and the deployed interface.
+"""Hand-crafted features for the classical (XGBoost / RF) model.
 
-Drug side:   Morgan (ECFP4) fingerprint, radius 2, 1024 bits.
-Target side: dipeptide composition, 20 x 20 = 400 normalised counts.
-
-Keeping this in one module guarantees the interface builds features exactly
-the way the trained model saw them.
+Drug:    Morgan (ECFP4-like) fingerprint, 2048 bits
+Protein: dipeptide composition, 400 dims (normalised counts)
 """
-
-from __future__ import annotations
-
+from itertools import product
 import numpy as np
+from rdkit import Chem, RDLogger
+from rdkit.Chem import rdFingerprintGenerator
 
-AMINO_ACIDS = "ACDEFGHIKLMNPQRSTVWY"
-DIPEPTIDES = [a + b for a in AMINO_ACIDS for b in AMINO_ACIDS]
+RDLogger.DisableLog("rdApp.*")
 
-FP_BITS = 1024
-FP_RADIUS = 2
-N_FEATURES = FP_BITS + len(DIPEPTIDES)
+FP_BITS = 2048
+_gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=FP_BITS)
 
-
-def canonical_smiles(smiles: str) -> str | None:
-    """Return the canonical SMILES, or None when RDKit cannot parse it."""
-    from rdkit import Chem
-
-    if smiles is None:
-        return None
-    text = str(smiles).strip()
-    if not text:
-        return None
-    mol = Chem.MolFromSmiles(text)
-    if mol is None:
-        return None
-    return Chem.MolToSmiles(mol, canonical=True)
+AA = "ACDEFGHIKLMNPQRSTVWY"
+DIPEP = {a + b: i for i, (a, b) in enumerate(product(AA, AA))}
 
 
-def clean_sequence(sequence: str) -> str:
-    """Upper-case a protein sequence and drop anything that is not one of the
-    twenty standard amino-acid letters (whitespace, FASTA headers, digits, X,
-    U, B, Z and so on)."""
-    if sequence is None:
-        return ""
-    lines = [
-        line for line in str(sequence).splitlines() if not line.startswith(">")
-    ]
-    joined = "".join(lines).upper()
-    return "".join(ch for ch in joined if ch in AMINO_ACIDS)
+def drug_feat(smiles):
+    m = Chem.MolFromSmiles(smiles)
+    if m is None:
+        return np.zeros(FP_BITS, np.float32)
+    return _gen.GetFingerprintAsNumPy(m).astype(np.float32)
 
 
-def morgan_fingerprint(smiles: str, bit_info: dict | None = None) -> np.ndarray:
-    """Binary Morgan fingerprint. Raises ValueError on an unparsable molecule."""
-    from rdkit import Chem, DataStructs
-    from rdkit.Chem import rdFingerprintGenerator
-
-    mol = Chem.MolFromSmiles(str(smiles))
-    if mol is None:
-        raise ValueError("RDKit could not parse this SMILES string.")
-    generator = rdFingerprintGenerator.GetMorganGenerator(
-        radius=FP_RADIUS, fpSize=FP_BITS
-    )
-    if bit_info is not None:
-        extra = rdFingerprintGenerator.AdditionalOutput()
-        extra.AllocateBitInfoMap()
-        fp = generator.GetFingerprint(mol, additionalOutput=extra)
-        bit_info.update(extra.GetBitInfoMap())
-    else:
-        fp = generator.GetFingerprint(mol)
-    array = np.zeros(FP_BITS, dtype=np.float32)
-    DataStructs.ConvertToNumpyArray(fp, array)
-    return array
+def prot_feat(seq):
+    v = np.zeros(400, np.float32)
+    for i in range(len(seq) - 1):
+        j = DIPEP.get(seq[i:i + 2])
+        if j is not None:
+            v[j] += 1
+    return v / max(1, len(seq) - 1)
 
 
-def dipeptide_composition(sequence: str) -> np.ndarray:
-    """Normalised dipeptide counts. An empty or one-residue sequence gives an
-    all-zero vector rather than an error."""
-    residues = clean_sequence(sequence)
-    counts = np.zeros(len(DIPEPTIDES), dtype=np.float32)
-    if len(residues) < 2:
-        return counts
-    index = {dp: i for i, dp in enumerate(DIPEPTIDES)}
-    for i in range(len(residues) - 1):
-        slot = index.get(residues[i : i + 2])
-        if slot is not None:
-            counts[slot] += 1.0
-    total = counts.sum()
-    if total > 0:
-        counts /= total
-    return counts
+def featurize(df):
+    """Features for every row. Computed once per unique drug / protein (much faster)."""
+    dcache = {s: drug_feat(s) for s in df.Drug.unique()}
+    pcache = {s: prot_feat(s) for s in df.Target.unique()}
+    D = np.stack(df.Drug.map(dcache).values)
+    P = np.stack(df.Target.map(pcache).values)
+    return np.hstack([D, P])
 
 
-def featurise(smiles: str, sequence: str, bit_info: dict | None = None) -> np.ndarray:
-    """Concatenated drug and target features for one pair."""
-    return np.concatenate(
-        [morgan_fingerprint(smiles, bit_info), dipeptide_composition(sequence)]
-    )
-
-
-def feature_names() -> list[str]:
-    return [f"morgan_bit_{i}" for i in range(FP_BITS)] + [
-        f"dipeptide_{dp}" for dp in DIPEPTIDES
-    ]
+def feature_names():
+    return [f"fp_{i}" for i in range(FP_BITS)] + [f"dipep_{a+b}" for a, b in product(AA, AA)]

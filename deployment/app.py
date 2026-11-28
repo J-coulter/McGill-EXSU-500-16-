@@ -1,36 +1,37 @@
 """Public demonstration interface for the EXSU 500 Group 16 binding-affinity model.
 
-Takes the input the model consumes (a drug SMILES string and a protein
-sequence) and returns the predicted pKd, a confidence measure, and an
-interpretability view of which features drove the prediction.
+Runs the team's own trained XGBoost model (`results/xgb_seed0.json`, produced by
+`scripts/03_xgboost.py`) through the same feature code every script uses
+(`src/features.py`), so the deployed predictions match the reported ones.
+
+Takes the input the model consumes -- a drug SMILES string and a protein
+sequence -- and returns the prediction, a confidence measure, and an
+interpretability output, per Section 5.3 of the assignment.
 
 Run locally:  python deployment/app.py
 """
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 import pathlib
 import sys
 
 import gradio as gr
 import numpy as np
+import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.features import (  # noqa: E402
-    AMINO_ACIDS,
-    DIPEPTIDES,
-    FP_BITS,
-    N_FEATURES,
-    clean_sequence,
-    dipeptide_composition,
-    morgan_fingerprint,
-)
+from src.features import AA, DIPEP, FP_BITS, drug_feat, prot_feat  # noqa: E402
 
-ARTIFACTS = ROOT / "artifacts"
-TRAIN_SEEDS = [0, 1, 2, 3, 4]
+MODEL_PATH = ROOT / "results" / "xgb_seed0.json"
+ERROR_BY_SUPPORT_PATH = ROOT / "results" / "rmse_by_target_size.csv"
+SUMMARY_PATH = ROOT / "results" / "summary.csv"
+TARGET_SUPPORT_PATH = pathlib.Path(__file__).resolve().parent / "target_support.json"
 
 PROTOTYPE_NOTICE = (
     "**Course prototype — research and educational purposes only. "
@@ -40,49 +41,129 @@ PROTOTYPE_NOTICE = (
 MAX_SMILES_LENGTH = 1000
 MAX_SEQUENCE_LENGTH = 5000
 
+#: Fraction of each target's pairs that land in the training split (70/10/20).
+TRAIN_FRACTION = 0.7
 
-def load_models():
+DIPEPTIDES = sorted(DIPEP, key=DIPEP.get)
+
+
+def load_model():
     import xgboost as xgb
 
-    models = []
-    for seed in TRAIN_SEEDS:
-        path = ARTIFACTS / f"model_seed{seed}.json"
-        if not path.exists():
-            continue
-        booster = xgb.Booster()
-        booster.load_model(str(path))
-        models.append(booster)
-    if not models:
+    if not MODEL_PATH.exists():
         raise FileNotFoundError(
-            f"No trained model found in {ARTIFACTS}. Run `python -m src.train` first."
+            f"No trained model at {MODEL_PATH}. Run `python scripts/03_xgboost.py` first."
         )
-    metrics_path = ARTIFACTS / "metrics.json"
-    metrics = json.loads(metrics_path.read_text()) if metrics_path.exists() else {}
-    return models, metrics
+    model = xgb.XGBRegressor()
+    model.load_model(str(MODEL_PATH))
+    return model
 
 
-MODELS, METRICS = load_models()
-RESIDUAL_SD = float(METRICS.get("validation_residual_sd", 0.95))
-TEST_RMSE = METRICS.get("ensemble_test", {}).get("rmse")
-TEST_R = METRICS.get("ensemble_test", {}).get("pearson_r")
-N_TRAIN = METRICS.get("split", {}).get("n_train")
+def load_error_buckets() -> list[tuple[str, float, int]]:
+    """XGBoost RMSE by how many training pairs the target had, from the team's
+    own held-out analysis in results/rmse_by_target_size.csv."""
+    buckets: list[tuple[str, float, int]] = []
+    if not ERROR_BY_SUPPORT_PATH.exists():
+        return buckets
+    with ERROR_BY_SUPPORT_PATH.open() as handle:
+        for row in csv.DictReader(handle):
+            if row["model"] != "xgboost":
+                continue
+            buckets.append(
+                (
+                    row["train examples for target"],
+                    float(row["RMSE"]),
+                    int(row["n_test"]),
+                )
+            )
+    return buckets
 
 
-def describe_bit(bit: int, bit_info: dict, smiles: str) -> str:
-    """Name the chemical environment behind one Morgan bit, when RDKit can."""
+def load_headline_metrics() -> str:
+    if not SUMMARY_PATH.exists():
+        return ""
+    frame = pd.read_csv(SUMMARY_PATH)
+    row = frame[frame["model"] == "xgboost"]
+    if row.empty:
+        return ""
+    row = row.iloc[0]
+    return (
+        f"RMSE **{row['RMSE']}** pKd, Pearson **{row['Pearson']}**, "
+        f"Spearman **{row['Spearman']}**, concordance index **{row['CI']}** "
+        f"(mean ± SD over {int(row['n_seeds'])} seeds)"
+    )
+
+
+MODEL = load_model()
+ERROR_BUCKETS = load_error_buckets()
+HEADLINE_METRICS = load_headline_metrics()
+TARGET_SUPPORT: dict[str, int] = (
+    json.loads(TARGET_SUPPORT_PATH.read_text()) if TARGET_SUPPORT_PATH.exists() else {}
+)
+#: Fallback when the error-by-support table is missing: pooled test RMSE.
+DEFAULT_RMSE = 0.955
+
+
+def clean_sequence(raw: str) -> tuple[str, int]:
+    """Strip FASTA headers and whitespace, upper-case, and drop any letter that
+    is not one of the twenty standard amino acids. Returns the sequence and how
+    many letters were dropped."""
+    lines = [line for line in str(raw).splitlines() if not line.startswith(">")]
+    joined = "".join(lines).upper()
+    letters = [character for character in joined if character.isalpha()]
+    kept = [character for character in letters if character in AA]
+    return "".join(kept), len(letters) - len(kept)
+
+
+def support_for_target(sequence: str) -> int | None:
+    """Approximate number of training pairs BindingDB_Kd holds for this target,
+    or None when the target does not appear in the dataset at all."""
+    digest = hashlib.sha1(sequence.encode()).hexdigest()[:16]
+    total = TARGET_SUPPORT.get(digest)
+    if total is None:
+        return None
+    return int(round(total * TRAIN_FRACTION))
+
+
+def bucket_for_support(train_pairs: int | None) -> tuple[str, float]:
+    """Pick the held-out RMSE bucket matching this target's training support."""
+    if not ERROR_BUCKETS:
+        return "overall", DEFAULT_RMSE
+    if train_pairs is None or train_pairs == 0:
+        label = "0 (unseen)"
+    elif train_pairs <= 10:
+        label = "1-10"
+    elif train_pairs <= 50:
+        label = "11-50"
+    elif train_pairs <= 200:
+        label = "51-200"
+    else:
+        label = ">200"
+    for name, rmse, _ in ERROR_BUCKETS:
+        if name == label:
+            return name, rmse
+    return "overall", DEFAULT_RMSE
+
+
+def describe_bit(bit: int, smiles: str) -> str:
+    """Name the chemical environment a Morgan bit stands for, when RDKit can."""
     from rdkit import Chem
+    from rdkit.Chem import rdFingerprintGenerator
 
-    hits = bit_info.get(bit)
-    if not hits:
-        return f"substructure (bit {bit})"
-    atom_index, radius = hits[0]
     molecule = Chem.MolFromSmiles(smiles)
     if molecule is None:
         return f"substructure (bit {bit})"
+    generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=FP_BITS)
+    extra = rdFingerprintGenerator.AdditionalOutput()
+    extra.AllocateBitInfoMap()
+    generator.GetFingerprint(molecule, additionalOutput=extra)
+    hits = extra.GetBitInfoMap().get(bit)
+    if not hits:
+        return f"substructure (bit {bit})"
+    atom_index, radius = hits[0]
     try:
         environment = Chem.FindAtomEnvironmentOfRadiusN(molecule, radius, atom_index)
-        submol = Chem.PathToSubmol(molecule, environment)
-        fragment = Chem.MolToSmiles(submol)
+        fragment = Chem.MolToSmiles(Chem.PathToSubmol(molecule, environment))
     except Exception:
         fragment = ""
     atom = molecule.GetAtomWithIdx(atom_index).GetSymbol()
@@ -96,14 +177,10 @@ def predict(smiles: str, sequence: str):
     import xgboost as xgb
 
     smiles = (smiles or "").strip()
-    sequence = (sequence or "").strip()
+    sequence_raw = (sequence or "").strip()
 
-    if not smiles or not sequence:
-        return (
-            "Enter both a drug SMILES string and a protein sequence.",
-            "",
-            "",
-        )
+    if not smiles or not sequence_raw:
+        return "Enter both a drug SMILES string and a protein sequence.", "", ""
     if len(smiles) > MAX_SMILES_LENGTH:
         return (
             f"That SMILES string is longer than {MAX_SMILES_LENGTH} characters. "
@@ -111,18 +188,17 @@ def predict(smiles: str, sequence: str):
             "",
             "",
         )
-    if len(sequence) > MAX_SEQUENCE_LENGTH:
+    if len(sequence_raw) > MAX_SEQUENCE_LENGTH:
         return (
-            f"That sequence is longer than {MAX_SEQUENCE_LENGTH} residues. "
+            f"That sequence is longer than {MAX_SEQUENCE_LENGTH} characters. "
             "Please check the input.",
             "",
             "",
         )
 
-    bit_info: dict = {}
-    try:
-        drug_features = morgan_fingerprint(smiles, bit_info)
-    except Exception:
+    from rdkit import Chem
+
+    if Chem.MolFromSmiles(smiles) is None:
         return (
             "That SMILES string could not be parsed as a molecule. "
             "Please check it and try again.",
@@ -130,7 +206,7 @@ def predict(smiles: str, sequence: str):
             "",
         )
 
-    residues = clean_sequence(sequence)
+    residues, dropped = clean_sequence(sequence_raw)
     if len(residues) < 2:
         return (
             "That protein sequence has fewer than two standard amino-acid "
@@ -139,16 +215,13 @@ def predict(smiles: str, sequence: str):
             "",
             "",
         )
-    dropped = len([c for c in sequence.upper() if c.isalpha()]) - len(residues)
 
     try:
-        target_features = dipeptide_composition(residues)
-        vector = np.concatenate([drug_features, target_features]).reshape(1, -1)
-        matrix = xgb.DMatrix(vector)
-        per_model = np.array([float(m.predict(matrix)[0]) for m in MODELS])
-        contributions = np.mean(
-            [m.predict(matrix, pred_contribs=True)[0] for m in MODELS], axis=0
-        )
+        features = np.hstack([drug_feat(smiles), prot_feat(residues)]).reshape(1, -1)
+        prediction = float(MODEL.predict(features)[0])
+        contributions = MODEL.get_booster().predict(
+            xgb.DMatrix(features), pred_contribs=True
+        )[0]
     except Exception as error:  # keep the interface alive on anything unforeseen
         return (
             f"The model could not score this input ({type(error).__name__}). "
@@ -157,75 +230,87 @@ def predict(smiles: str, sequence: str):
             "",
         )
 
-    prediction = float(per_model.mean())
-    ensemble_sd = float(per_model.std(ddof=1)) if len(per_model) > 1 else 0.0
-    total_sd = float(np.sqrt(ensemble_sd**2 + RESIDUAL_SD**2))
-    low, high = prediction - 1.96 * total_sd, prediction + 1.96 * total_sd
     kd_nm = 10 ** (9 - prediction)
-
     strength = (
         "strong binding" if prediction >= 8
         else "moderate binding" if prediction >= 6
         else "weak binding"
     )
-
     prediction_text = (
         f"### Predicted pKd: **{prediction:.2f}**\n\n"
-        f"Equivalent Kd ≈ **{kd_nm:,.1f} nM** — in the range usually described "
-        f"as {strength}.\n\n"
-        f"Higher pKd means tighter predicted binding. This is a model estimate, "
-        f"not a measurement."
+        f"Equivalent Kd ≈ **{kd_nm:,.1f} nM** — in the range usually described as "
+        f"{strength}.\n\n"
+        "Higher pKd means tighter predicted binding. This is a model estimate, "
+        "not a measurement."
     )
 
-    agreement = (
-        "the five models agree closely"
-        if ensemble_sd < 0.15
-        else "the five models disagree noticeably, so treat this with extra caution"
-    )
+    train_pairs = support_for_target(residues)
+    label, rmse = bucket_for_support(train_pairs)
+    margin = 1.96 * rmse
+    low, high = prediction - margin, prediction + margin
+
+    if train_pairs is None:
+        support_line = (
+            "- This protein sequence does **not** appear in BindingDB_Kd, so the "
+            "model has never seen this target. That is the least reliable case."
+        )
+    else:
+        support_line = (
+            f"- BindingDB_Kd holds roughly **{train_pairs} training pairs** for this "
+            f"target, which puts it in the *{label}* group."
+        )
+
     confidence_text = (
-        f"### Confidence\n\n"
-        f"**95% interval: {low:.2f} – {high:.2f} pKd** (±{1.96 * total_sd:.2f})\n\n"
-        f"- Spread across the five seed models: **{ensemble_sd:.3f}** pKd — {agreement}.\n"
-        f"- Held-out residual spread of the ensemble: **{RESIDUAL_SD:.3f}** pKd.\n"
-        f"- The interval combines the two and is dominated by the second: on unseen "
-        f"drugs the model is accurate to roughly ±2 pKd units at 95% confidence.\n"
+        "### Confidence\n\n"
+        f"**95% interval: {low:.2f} – {high:.2f} pKd** (±{margin:.2f})\n\n"
+        f"{support_line}\n"
+        f"- Held-out RMSE for that group was **{rmse:.2f}** pKd "
+        "(`results/rmse_by_target_size.csv`), and the interval is ±1.96 × that "
+        "error.\n"
+        "- Accuracy depends heavily on how well represented the target is: the "
+        "model is roughly twice as accurate on well-studied targets as on ones "
+        "it has never seen.\n"
     )
     if dropped > 0:
         confidence_text += (
-            f"\n*Note: {dropped} non-standard residue(s) in the sequence were "
-            f"ignored (only the 20 standard amino acids are modelled).*\n"
+            f"\n*Note: {dropped} non-standard residue(s) were ignored; only the "
+            "20 standard amino acids are modelled.*\n"
         )
 
-    order = np.argsort(-np.abs(contributions[:N_FEATURES]))[:8]
+    n_features = FP_BITS + len(DIPEPTIDES)
+    order = np.argsort(-np.abs(contributions[:n_features]))[:8]
     rows = []
     for index in order:
         value = float(contributions[index])
         if abs(value) < 1e-6:
             continue
         if index < FP_BITS:
-            if drug_features[index] == 0:
-                label = f"absence of {describe_bit(int(index), bit_info, smiles)}"
-            else:
-                label = f"drug {describe_bit(int(index), bit_info, smiles)}"
+            present = features[0, index] > 0
+            described = describe_bit(int(index), smiles)
+            label_text = (
+                f"drug {described}" if present else f"absence of {described}"
+            )
         else:
             dipeptide = DIPEPTIDES[int(index) - FP_BITS]
-            frequency = float(target_features[int(index) - FP_BITS])
-            label = f"target dipeptide **{dipeptide}** (frequency {frequency:.4f})"
+            frequency = float(features[0, index])
+            label_text = (
+                f"target dipeptide **{dipeptide}** (frequency {frequency:.4f})"
+            )
         direction = "increases" if value > 0 else "decreases"
-        rows.append(f"| {label} | {value:+.3f} | {direction} predicted affinity |")
+        rows.append(f"| {label_text} | {value:+.3f} | {direction} predicted affinity |")
 
     baseline = float(contributions[-1])
     interpretability_text = (
         "### What drove this prediction\n\n"
-        f"Starting point (dataset average): **{baseline:.2f}** pKd. "
-        "The features below are the eight largest SHAP contributions that move the "
-        "prediction away from that average.\n\n"
+        f"Starting point (model's base value): **{baseline:.2f}** pKd. The features "
+        "below are the eight largest SHAP contributions moving the prediction away "
+        "from it.\n\n"
         "| Feature | Contribution (pKd) | Effect |\n|---|---|---|\n"
         + "\n".join(rows)
-        + "\n\nContributions are exact Shapley values from the gradient-boosted "
-        "trees, averaged over the five seed models. They describe this model's "
-        "behaviour on this input; they are not evidence of a causal or "
-        "pharmacological mechanism."
+        + "\n\nThese are exact Shapley values from the gradient-boosted trees, the "
+        "same attribution method behind `figures/shap_summary.png`. They describe "
+        "this model's behaviour on this input, not a causal or pharmacological "
+        "mechanism."
     )
 
     return prediction_text, confidence_text, interpretability_text
@@ -236,21 +321,18 @@ EXAMPLES = [
         "Cc1ccc(CNS(=O)(=O)c2ccc(S(N)(=O)=O)s2)cc1",
         "MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
     ],
-    [
-        "CC(=O)Oc1ccccc1C(=O)O",
-        "MDPGQQPPPQPAPQGQGQPPSQPPQGQGPGTPAPGLGLGLGLAELAGEWLGARRAGLLAGSAAAVAG",
-    ],
+    ["CC(=O)Oc1ccccc1C(=O)O", "MKWVTFISLLLLFSSAYSRGVFRRDTHKSEIAHRFKDLGEEHFKGLVLIAFSQ"],
 ]
 
 CSS = """
 #notice {background:#7f1d1d; color:#fff; padding:14px 18px; border-radius:8px;
          font-size:1.02rem; line-height:1.45; margin-bottom:10px;}
-#notice p {margin:0; color:#fff;}
+#notice p, #notice strong, #notice * {margin:0; color:#ffffff !important;}
 #footer-notice {border-top:1px solid #d1d5db; margin-top:18px; padding-top:10px;
                 font-size:0.92rem;}
 """
 
-with gr.Blocks(title="Drug–Target Binding Affinity Prototype", css=CSS) as demo:
+with gr.Blocks(title="Drug-Target Binding Affinity Prototype") as demo:
     # Rendered first and never hidden, so the notice is visible at all times.
     gr.Markdown(PROTOTYPE_NOTICE, elem_id="notice")
 
@@ -279,37 +361,34 @@ with gr.Blocks(title="Drug–Target Binding Affinity Prototype", css=CSS) as dem
             gr.Examples(
                 examples=EXAMPLES,
                 inputs=[smiles_input, sequence_input],
-                label="Examples (a carbonic anhydrase II inhibitor, and a weak pair)",
+                label="Examples (a carbonic anhydrase II inhibitor; aspirin and albumin)",
             )
         with gr.Column():
             prediction_output = gr.Markdown()
             confidence_output = gr.Markdown()
             interpretability_output = gr.Markdown()
 
-    model_card = [
+    about = [
         "### About this model",
-        "- Gradient-boosted trees (XGBoost) on Morgan fingerprints (ECFP4, "
+        "- Gradient-boosted trees (XGBoost) on Morgan fingerprints (ECFP4-like, "
         f"{FP_BITS} bits) for the drug and dipeptide composition "
-        f"({len(AMINO_ACIDS)}×{len(AMINO_ACIDS)} = {len(DIPEPTIDES)} features) "
-        "for the target.",
-        "- Trained on BindingDB_Kd via Therapeutics Data Commons"
-        + (f", {N_TRAIN:,} drug–target pairs in the training split." if N_TRAIN else "."),
-        "- Evaluated on a **cold-drug split** (no drug in the test set appears "
-        "in training), which is the honest setting for a new candidate molecule "
-        "and gives lower scores than a random split would.",
+        f"({len(DIPEPTIDES)} features) for the target — the `xgboost` model from "
+        "`scripts/03_xgboost.py`, the best of the four the team compared.",
+        "- Trained on BindingDB_Kd obtained through Therapeutics Data Commons, "
+        "duplicate pairs harmonised to the strongest affinity and converted to pKd.",
+        "- Evaluated on a **cold-drug split**: no drug in the test set appears in "
+        "training, which is the honest setting for a new candidate molecule and "
+        "scores lower than a random split would.",
     ]
-    if TEST_RMSE and TEST_R:
-        model_card.append(
-            f"- Held-out test performance: **RMSE {TEST_RMSE:.2f}** pKd, "
-            f"**Pearson r {TEST_R:.2f}**."
-        )
-    model_card.append(
-        "- Known limits: coverage is uneven across protein families, the "
-        "target is represented only by amino-acid composition rather than "
-        "structure, and accuracy on protein families absent from BindingDB is "
-        "unknown."
+    if HEADLINE_METRICS:
+        about.append(f"- Held-out test performance: {HEADLINE_METRICS}.")
+    about.append(
+        "- Known limits: Kd values come from heterogeneous assays, coverage is "
+        "biased toward well-studied targets, the target is represented only by "
+        "amino-acid composition rather than structure, and performance on protein "
+        "families absent from BindingDB is unknown."
     )
-    gr.Markdown("\n".join(model_card))
+    gr.Markdown("\n".join(about))
 
     gr.Markdown(
         PROTOTYPE_NOTICE
@@ -328,4 +407,4 @@ with gr.Blocks(title="Drug–Target Binding Affinity Prototype", css=CSS) as dem
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(css=CSS)

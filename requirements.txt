@@ -1,0 +1,14 @@
+# Unpinned for convenience. BEFORE SUBMITTING, replace with exact versions from your
+# working environment:  pip freeze > requirements.txt   (the spec requires pinned packages)
+PyTDC
+rdkit
+xgboost
+torch
+scikit-learn
+scipy
+pandas
+numpy
+matplotlib
+shap
+lifelines
+tabulate

@@ -1,44 +1,38 @@
-# McGill EXSU 500 (16): Drug–Target Binding Affinity Prediction
+# Predicting drug–target binding affinity (BindingDB Kd) — EXSU 500
 
-Applications of Artificial Intelligence in Experimental Surgery — Drug Development Project.
+**Dataset:** BindingDB_Kd via Therapeutics Data Commons (TDC), https://tdcommons.ai/multi_pred_tasks/dti/
+Source: BindingDB (https://www.bindingdb.org). Licence: <CHECK BindingDB / TDC licence and cite as requested>.
 
-## Project Overview
+**Problem:** Regress binding affinity (pKd) of a small molecule to a protein target from its SMILES string
+and the target's amino-acid sequence, to help prioritise compounds in early drug discovery.
+**Task type:** Regression (cold-drug split).
 
-This project aims to develop a machine-learning model that predicts the binding affinity between a small molecule and a protein target using information about the molecule's chemical structure and the target's characteristics.
+**Team / roles:** data lead: ... | modelling lead: ... | interface lead: ... | writing lead: ...
 
-**Task type:** Regression
+## Reproduce
+```bash
+pip install -r requirements.txt
+python scripts/01_download_and_eda.py     # downloads data into ./data (not committed), EDA, split checks
+python scripts/02_baselines.py            # global-mean and per-target-mean baselines
+python scripts/03_xgboost.py --tune       # grid search on seed-0 VALIDATION set
+python scripts/03_xgboost.py              # final runs, seeds 0-4
+python scripts/04_deepdta.py              # DeepDTA-style CNN (GPU recommended), seeds 0-4
+python scripts/05_aggregate_results.py    # headline table -> results/summary.md
+python scripts/06_figures.py              # figures -> figures/
+```
+Run all commands from the repository root.
 
-**Dataset:** BindingDB
+## Evaluation protocol
+Cold-drug split (70/10/20): no drug in val/test appears in train. Hyperparameters and early stopping
+use validation only; the test set is predicted once per seed. 5 seeds (0-4) -> mean ± SD, plus bootstrap 95% CI.
 
-**Dataset source:** [BindingDB](https://www.bindingdb.org/rwd/bind/index.jsp), a public database of experimentally measured binding affinities between proteins and small molecules.
+## Results
+<paste results/summary.md here>
 
-## Problem Statement
+## Interface
+<URL if deployed>
 
-Early-stage drug discovery requires researchers to evaluate large numbers of candidate molecules to identify those that may interact with a biological target of interest. Experimental screening is essential, but it can be resource-intensive when applied to large compound libraries.
+## Model card, contributions, AI use
+See MODEL_CARD.md. CRediT statement and Use of Generative AI statement: <add here>.
 
-The goal of this project is to use molecular structure and protein-target features to estimate binding affinity. Because binding affinity is a continuous quantity, the problem is framed as a **regression task**.
-
-## Why This Matters
-
-A computational model for binding-affinity prediction could help:
-
-- **Reduce screening costs:** prioritize compounds before committing resources to laboratory experiments.
-- **Improve screening efficiency:** narrow large candidate libraries to a more manageable set for experimental evaluation.
-- **Support early-stage drug discovery:** help researchers prioritize compounds for follow-up testing against a selected biological target.
-- **Inform downstream research:** provide an additional source of evidence when considering potential candidates and planning further experiments.
-
-The intended application is to support, not replace, experimental testing. Predictions are estimates and would need to be evaluated against held-out data and validated experimentally. Although better prioritization may contribute to a more efficient drug-development process, this model alone cannot establish clinical efficacy, prognosis, or the likelihood of side effects.
-
-## Dataset
-
-BindingDB provides experimentally measured protein–small-molecule binding data. These measurements will be used as the basis for training and evaluating a regression model.
-
-The project will use the molecular structure of each small molecule and relevant characteristics of its protein target as input features, with the measured binding-affinity value as the prediction target. Data preparation will need to account for missing or inconsistent records and ensure that training and evaluation are performed appropriately.
-
-## Intended Outcome
-
-The intended outcome is a computational approach that estimates small-molecule/protein binding affinity and can help prioritize compounds for subsequent laboratory screening. Model performance will be assessed using suitable regression metrics, with the results interpreted in the context of the available dataset and its limitations.
-
-## Data Source
-
-- [BindingDB — Binding Affinity Database](https://www.bindingdb.org/rwd/bind/index.jsp)
+*Course prototype for research and educational purposes. Not a medical device. Not for clinical use.*

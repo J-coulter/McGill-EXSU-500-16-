@@ -33,8 +33,9 @@ data.
 ### What this means for files in this repository
 
 Any file in this repository that is derived from the BindingDB data —
-including summary statistics in `notebooks/results/` and the figures in
-`notebooks/figures/` — is a derivative of CC BY 4.0 and CC BY-SA 3.0
+including the summary statistics and predictions under `results/`, the
+figures under `figures/` and `notebooks/figures/`, and
+`deployment/target_support.json` — is a derivative of CC BY 4.0 and CC BY-SA 3.0
 material. Because the ShareAlike condition applies to the ChEMBL-derived
 portion, those **data-derived files are made available under
 Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**

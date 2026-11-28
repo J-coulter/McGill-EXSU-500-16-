@@ -1,0 +1,751 @@
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> python --version
+Python 3.15.2
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> py -3.11 --version
+[ERROR] No runtime installed that matches 3.11. Try running "py install 3.11".
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> py -0
+ -V:3.15[-64] *   Python 3.15.2
+ -V:Astral\CPython3.11.15 CPython 3.11.15 (64-bit)
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> deactivate
+>> Remove-Item -Recurse -Force .venv
+deactivate : The term 'deactivate' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ deactivate
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (deactivate:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> py -3.11 -m venv .venv
+>> Set-ExecutionPolicy -Scope Process Bypass
+>> .venv\Scripts\Activate.ps1
+[ERROR] No runtime installed that matches 3.11. Try running "py install 3.11".
+.venv\Scripts\Activate.ps1 : The module '.venv' could not be loaded. For more information, run 'Import-Module .venv'.
+At line:3 char:1
++ .venv\Scripts\Activate.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.venv\Scripts\Activate.ps1:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CouldNotAutoLoadModule
+ 
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> py -3.11.15 -m venv .venv                                                     
+>> Set-ExecutionPolicy -Scope Process Bypass                                                                            
+>> .venv\Scripts\Activate.ps1 
+[ERROR] No runtime installed that matches 3.11.15. Try running "py install 3.11.15".
+.venv\Scripts\Activate.ps1 : The module '.venv' could not be loaded. For more information, run 'Import-Module .venv'.
+At line:3 char:1                                                                                                 
++ .venv\Scripts\Activate.ps1                           
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.venv\Scripts\Activate.ps1:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CouldNotAutoLoadModule
+ 
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> py "-V:Astral\CPython3.11.15" -m venv .venv
+PS C:\Users\liamd\OneDrive\Desktop\FINAL> Set-ExecutionPolicy -Scope Process Bypass
+>> .venv\Scripts\Activate.ps1
+>> python --version
+Python 3.11.15
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL> Set-ExecutionPolicy -Scope Process Bypass
+>> .venv\Scripts\Activate.ps1
+>> python --version
+Python 3.11.15
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL> python -m pip install --upgrade pip
+>> pip install -r requirements.txt
+Requirement already satisfied: pip in c:\users\liamd\onedrive\desktop\final\.venv\lib\site-packages (24.0)
+Collecting pip
+  Using cached pip-26.2.2-py3-none-any.whl.metadata (4.6 kB)
+Using cached pip-26.2.2-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.2.2
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL> dir
+
+
+    Directory: C:\Users\liamd\OneDrive\Desktop\FINAL
+
+
+Mode                 LastWriteTime         Length Name                                                                                                                                                                                                        
+----                 -------------         ------ ----                                                                                                                                                                                                        
+d-----        10/26/2026   2:01 AM                .venv                                                                                                                                                                                                       
+dar--l        10/26/2026   1:46 AM                .vscode                                                                                                                                                                                                     
+d-----        10/26/2026   1:21 AM                bindingdb-dti                                                                                                                                                                                               
+-a---l        10/26/2026   1:44 AM              0 tester.py                                                                                                                                                                                                   
+
+
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL> cd bindingdb-dti
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python -m pip install --upgrade pip
+>> pip install -r requirements.txt
+Requirement already satisfied: pip in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (26.2.2)
+Collecting PyTDC (from -r requirements.txt (line 3))
+  Using cached pytdc-1.1.15.tar.gz (154 kB)
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... done
+Collecting rdkit (from -r requirements.txt (line 4))
+  Downloading rdkit-2026.9.1-cp311-cp311-win_amd64.whl.metadata (3.9 kB)
+Collecting xgboost (from -r requirements.txt (line 5))
+  Downloading xgboost-3.2.0-py3-none-win_amd64.whl.metadata (2.1 kB)
+Collecting torch (from -r requirements.txt (line 6))
+  Downloading torch-2.14.1-cp311-cp311-win_amd64.whl.metadata (38 kB)
+Collecting scikit-learn (from -r requirements.txt (line 7))
+  Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Collecting scipy (from -r requirements.txt (line 8))
+  Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+Collecting pandas (from -r requirements.txt (line 9))
+  Downloading pandas-3.1.0-cp311-cp311-win_amd64.whl.metadata (18 kB)
+Collecting numpy (from -r requirements.txt (line 10))
+  Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+Collecting matplotlib (from -r requirements.txt (line 11))
+  Downloading matplotlib-3.11.2-cp311-cp311-win_amd64.whl.metadata (80 kB)
+Collecting shap (from -r requirements.txt (line 12))
+  Downloading shap-0.51.0-cp311-cp311-win_amd64.whl.metadata (26 kB)
+Collecting lifelines (from -r requirements.txt (line 13))
+  Using cached lifelines-0.30.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting tabulate (from -r requirements.txt (line 14))
+  Using cached tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting accelerate==0.33.0 (from PyTDC->-r requirements.txt (line 3))
+  Using cached accelerate-0.33.0-py3-none-any.whl.metadata (18 kB)
+Collecting dataclasses<1.0,>=0.6 (from PyTDC->-r requirements.txt (line 3))
+  Using cached dataclasses-0.6-py3-none-any.whl.metadata (3.0 kB)
+Collecting datasets<2.20.0 (from PyTDC->-r requirements.txt (line 3))
+  Using cached datasets-2.19.2-py3-none-any.whl.metadata (19 kB)
+Collecting evaluate==0.4.2 (from PyTDC->-r requirements.txt (line 3))
+  Using cached evaluate-0.4.2-py3-none-any.whl.metadata (9.3 kB)
+Collecting fuzzywuzzy<1.0,>=0.18.0 (from PyTDC->-r requirements.txt (line 3))
+  Using cached fuzzywuzzy-0.18.0-py2.py3-none-any.whl.metadata (4.9 kB)
+Collecting huggingface_hub<1.0,>=0.20.3 (from PyTDC->-r requirements.txt (line 3))
+  Using cached huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting numpy (from -r requirements.txt (line 10))
+  Downloading numpy-1.26.4-cp311-cp311-win_amd64.whl.metadata (61 kB)
+Collecting openpyxl<4.0.0,>=3.0.10 (from PyTDC->-r requirements.txt (line 3))
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting pandas (from -r requirements.txt (line 9))
+  Downloading pandas-2.3.3-cp311-cp311-win_amd64.whl.metadata (19 kB)
+Collecting requests<3.0.0,>=2.31.0 (from PyTDC->-r requirements.txt (line 3))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting seaborn<1.0.0,>=0.12.2 (from PyTDC->-r requirements.txt (line 3))
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting tqdm<5.0.0,>=4.65.0 (from PyTDC->-r requirements.txt (line 3))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting transformers<4.51.0,>=4.43.0 (from PyTDC->-r requirements.txt (line 3))
+  Downloading transformers-4.50.3-py3-none-any.whl.metadata (39 kB)
+Collecting cellxgene-census==1.15.0 (from PyTDC->-r requirements.txt (line 3))
+  Downloading cellxgene_census-1.15.0-py3-none-any.whl.metadata (5.2 kB)
+Collecting gget<1.0.0,>=0.28.4 (from PyTDC->-r requirements.txt (line 3))
+  Downloading gget-0.30.6-py3-none-any.whl.metadata (9.0 kB)
+Collecting pydantic<3.0.0,>=2.6.3 (from PyTDC->-r requirements.txt (line 3))
+  Downloading pydantic-2.14.1-py3-none-any.whl.metadata (133 kB)
+Collecting rdkit (from -r requirements.txt (line 4))
+  Downloading rdkit-2023.9.6-cp311-cp311-win_amd64.whl.metadata (4.0 kB)
+Collecting tiledbsoma<2.0.0,>=1.7.2 (from PyTDC->-r requirements.txt (line 3))
+  Downloading tiledbsoma-1.17.1.tar.gz (753 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 753.5/753.5 kB 15.4 MB/s  0:00:00
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... error
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [42 lines of output]
+      Traceback (most recent call last):
+        File "C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 389, in <module>
+          main()
+        File "C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Local\Temp\pip-build-env-1ps6qnp0\overlay\Lib\site-packages\setuptools\build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Local\Temp\pip-build-env-1ps6qnp0\overlay\Lib\site-packages\setuptools\build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+        File "C:\Users\liamd\AppData\Local\Temp\pip-build-env-1ps6qnp0\overlay\Lib\site-packages\setuptools\build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ^^^^^^^^^^^^^^^^^^^^
+        File "<string>", line 365, in <module>
+        File "C:\Users\liamd\AppData\Local\Temp\pip-install-49gy5mj2\tiledbsoma_7413bfbbedfe4c37a3c0bdc29ce116fa\version.py", line 275, in get_version
+          version = get_git_version()
+                    ^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Local\Temp\pip-install-49gy5mj2\tiledbsoma_7413bfbbedfe4c37a3c0bdc29ce116fa\version.py", line 190, in get_git_version
+          git_root = line("git", "rev-parse", "--show-toplevel")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Local\Temp\pip-install-49gy5mj2\tiledbsoma_7413bfbbedfe4c37a3c0bdc29ce116fa\version.py", line 120, in line
+          lns = lines(*cmd, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Local\Temp\pip-install-49gy5mj2\tiledbsoma_7413bfbbedfe4c37a3c0bdc29ce116fa\version.py", line 109, in lines
+          for ln in check_output(cmd, stderr=stderr, **kwargs).decode().splitlines()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\subprocess.py", line 466, in check_output
+          return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\subprocess.py", line 548, in run
+          with Popen(*popenargs, **kwargs) as process:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\liamd\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\subprocess.py", line 1026, in __init__
+          self._execute_child(args, executable, preexec_fn, close_fds,
+        File "C:\Users\liamd\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\subprocess.py", line 1538, in _execute_child
+          hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      FileNotFoundError: [WinError 2] The system cannot find the file specified
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'tiledbsoma' when getting requirements to build wheel
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> pip install rdkit xgboost torch scikit-learn scipy pandas numpy matplotlib shap lifelines tabulate
+Collecting rdkit
+  Using cached rdkit-2026.9.1-cp311-cp311-win_amd64.whl.metadata (3.9 kB)
+Collecting xgboost
+  Using cached xgboost-3.2.0-py3-none-win_amd64.whl.metadata (2.1 kB)
+Collecting torch
+  Using cached torch-2.14.1-cp311-cp311-win_amd64.whl.metadata (38 kB)
+Collecting scikit-learn
+  Using cached scikit_learn-1.9.1-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Collecting scipy
+  Using cached scipy-1.17.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+Collecting pandas
+  Using cached pandas-3.1.0-cp311-cp311-win_amd64.whl.metadata (18 kB)
+Collecting numpy
+  Using cached numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+Collecting matplotlib
+  Using cached matplotlib-3.11.2-cp311-cp311-win_amd64.whl.metadata (80 kB)
+Collecting shap
+  Using cached shap-0.51.0-cp311-cp311-win_amd64.whl.metadata (26 kB)
+Collecting lifelines
+  Using cached lifelines-0.30.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting tabulate
+  Using cached tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting Pillow (from rdkit)
+  Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Collecting filelock (from torch)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: setuptools>=77.0.3 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (79.0.1)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting joblib>=1.4.0 (from scikit-learn)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn)
+  Downloading narwhals-2.27.1-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl.metadata (24 kB)
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting tzdata (from pandas)
+  Downloading tzdata-2026.5-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.67.0-cp311-cp311-win_amd64.whl.metadata (139 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib)
+  Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting tqdm>=4.27.0 (from shap)
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting slicer==0.0.8 (from shap)
+  Downloading slicer-0.0.8-py3-none-any.whl.metadata (4.0 kB)
+Collecting numba (from shap)
+  Downloading numba-0.68.0-cp311-cp311-win_amd64.whl.metadata (2.9 kB)
+Collecting llvmlite (from shap)
+  Downloading llvmlite-0.50.0-cp311-cp311-win_amd64.whl.metadata (5.0 kB)
+Collecting cloudpickle (from shap)
+  Downloading cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting pandas
+  Using cached pandas-2.3.3-cp311-cp311-win_amd64.whl.metadata (19 kB)
+Collecting autograd>=1.5 (from lifelines)
+  Downloading autograd-1.9.1-py3-none-any.whl.metadata (6.1 kB)
+Collecting autograd-gamma>=0.3 (from lifelines)
+  Downloading autograd-gamma-0.5.0.tar.gz (4.0 kB)
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... done
+Collecting formulaic>=0.2.2 (from lifelines)
+  Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting pytz>=2020.1 (from pandas)
+  Downloading pytz-2026.5-py2.py3-none-any.whl.metadata (22 kB)
+Collecting interface-meta>=1.2.0 (from formulaic>=0.2.2->lifelines)
+  Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting wrapt>=1.0 (from formulaic>=0.2.2->lifelines)
+  Downloading wrapt-2.5.1-cp311-cp311-win_amd64.whl.metadata (7.7 kB)
+Collecting six>=1.6 (from python-dateutil>=2.9.0->pandas)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting colorama (from tqdm>=4.27.0->shap)
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.4-cp311-cp311-win_amd64.whl.metadata (2.8 kB)
+Downloading rdkit-2026.9.1-cp311-cp311-win_amd64.whl (25.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 25.4/25.4 MB 31.5 MB/s  0:00:00
+Downloading xgboost-3.2.0-py3-none-win_amd64.whl (101.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.7/101.7 MB 22.1 MB/s  0:00:04
+Downloading torch-2.14.1-cp311-cp311-win_amd64.whl (124.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.1/124.1 MB 22.0 MB/s  0:00:05
+Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 19.8 MB/s  0:00:00
+Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl (36.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 21.9 MB/s  0:00:01
+Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 21.9 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-win_amd64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 24.2 MB/s  0:00:00
+Downloading shap-0.51.0-cp311-cp311-win_amd64.whl (554 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 554.9/554.9 kB 18.3 MB/s  0:00:00
+Downloading slicer-0.0.8-py3-none-any.whl (15 kB)
+Downloading lifelines-0.30.3-py3-none-any.whl (409 kB)
+Downloading pandas-2.3.3-cp311-cp311-win_amd64.whl (11.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 22.9 MB/s  0:00:00
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Downloading autograd-1.9.1-py3-none-any.whl (54 kB)
+Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl (225 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.67.0-cp311-cp311-win_amd64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 17.7 MB/s  0:00:00
+Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (70 kB)
+Downloading narwhals-2.27.1-py3-none-any.whl (483 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 16.6 MB/s  0:00:00
+Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.3/7.3 MB 22.5 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading pytz-2026.5-py2.py3-none-any.whl (506 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 22.8 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 8.8 MB/s  0:00:00
+Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading tzdata-2026.5-py2.py3-none-any.whl (347 kB)
+Downloading wrapt-2.5.1-cp311-cp311-win_amd64.whl (105 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-win_amd64.whl (14 kB)
+Downloading llvmlite-0.50.0-cp311-cp311-win_amd64.whl (41.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.9/41.9 MB 22.6 MB/s  0:00:01
+Downloading numba-0.68.0-cp311-cp311-win_amd64.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 27.3 MB/s  0:00:00
+Building wheels for collected packages: autograd-gamma
+  Building wheel for autograd-gamma (pyproject.toml) ... done
+  Created wheel for autograd-gamma: filename=autograd_gamma-0.5.0-py3-none-any.whl size=4136 sha256=77ee31dccc8402ccc5a3fed1413818fd3d5b32fb8ed9ff7d22086cffb46fc56c
+  Stored in directory: c:\users\liamd\appdata\local\pip\cache\wheels\8b\67\f4\2caaae2146198dcb824f31a303833b07b14a5ec863fb3acd7b
+Successfully built autograd-gamma
+Installing collected packages: pytz, mpmath, wrapt, tzdata, typing-extensions, threadpoolctl, tabulate, sympy, slicer, six, pyparsing, Pillow, packaging, numpy, networkx, narwhals, MarkupSafe, llvmlite, kiwisolver, interface-meta, fsspec, fonttools, filelock, cycler, colorama, cloudpickle, tqdm, scipy, rdkit, python-dateutil, numba, joblib, jinja2, contourpy, autograd, xgboost, torch, scikit-learn, pandas, matplotlib, autograd-gamma, shap, formulaic, lifelines
+Successfully installed MarkupSafe-3.0.4 Pillow-13.0.0 autograd-1.9.1 autograd-gamma-0.5.0 cloudpickle-3.1.2 colorama-0.4.6 contourpy-1.3.3 cycler-0.12.1 filelock-4.2.4 fonttools-4.67.0 formulaic-1.2.2 fsspec-2026.9.0 interface-meta-2.0.1 jinja2-3.1.6 joblib-1.6.0 kiwisolver-1.5.1 lifelines-0.30.3 llvmlite-0.50.0 matplotlib-3.11.2 mpmath-1.3.0 narwhals-2.27.1 networkx-3.6.1 numba-0.68.0 numpy-2.4.6 packaging-26.3 pandas-2.3.3 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.5 rdkit-2026.9.1 scikit-learn-1.9.1 scipy-1.17.1 shap-0.51.0 six-1.17.0 slicer-0.0.8 sympy-1.14.0 tabulate-0.10.0 threadpoolctl-3.7.0 torch-2.14.1 tqdm-4.70.1 typing-extensions-4.16.0 tzdata-2026.5 wrapt-2.5.1 xgboost-3.2.0
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> pip install PyTDC --no-deps
+Collecting PyTDC
+  Using cached pytdc-1.1.15.tar.gz (154 kB)
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... done
+Building wheels for collected packages: PyTDC
+  Building wheel for PyTDC (pyproject.toml) ... done
+  Created wheel for PyTDC: filename=pytdc-1.1.15-py3-none-any.whl size=191775 sha256=e85373c9b7d009a88ec0f2ce26b6d64189de97de2ba2cc03d42891b64d54d9fd
+  Stored in directory: c:\users\liamd\appdata\local\pip\cache\wheels\24\6a\27\95aa98f441aa4ae1845d105118d281003baa66883096fa0c2f
+Successfully built PyTDC
+Installing collected packages: PyTDC
+Successfully installed PyTDC-1.1.15
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> pip install fuzzywuzzy requests tqdm huggingface_hub seaborn
+Collecting fuzzywuzzy
+  Using cached fuzzywuzzy-0.18.0-py2.py3-none-any.whl.metadata (4.9 kB)
+Collecting requests
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: tqdm in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (4.70.1)
+Collecting huggingface_hub
+  Downloading huggingface_hub-2.3.0-py3-none-any.whl.metadata (16 kB)
+Collecting seaborn
+  Using cached seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.2-cp311-cp311-win_amd64.whl.metadata (47 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: colorama in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from tqdm) (0.4.6)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: filelock>=3.10.0 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from huggingface_hub) (4.2.4)
+Requirement already satisfied: fsspec>=2023.5.0 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from huggingface_hub) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface_hub)
+  Downloading hf_xet-1.7.0-cp38-abi3-win_amd64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub)
+  Downloading httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=20.9 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from huggingface_hub) (26.3)
+Collecting pyyaml>=5.1 (from huggingface_hub)
+  Downloading pyyaml-6.0.3-cp311-cp311-win_amd64.whl.metadata (2.4 kB)
+Requirement already satisfied: typing-extensions>=4.1.0 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from huggingface_hub) (4.16.0)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.16.0 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.16.0->httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Requirement already satisfied: numpy!=1.24.0,>=1.20 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from seaborn) (2.4.6)
+Requirement already satisfied: pandas>=1.2 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from seaborn) (2.3.3)
+Requirement already satisfied: matplotlib!=3.6.1,>=3.4 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from seaborn) (3.11.2)
+Requirement already satisfied: contourpy>=1.0.1 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (4.67.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (1.5.1)
+Requirement already satisfied: pillow>=9 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (13.0.0)
+Requirement already satisfied: pyparsing>=3 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (3.0.0)
+Requirement already satisfied: pytz>=2020.1 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from pandas>=1.2->seaborn) (2026.5)
+Requirement already satisfied: tzdata>=2022.7 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from pandas>=1.2->seaborn) (2026.5)
+Requirement already satisfied: six>=1.6 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from python-dateutil>=2.7->matplotlib!=3.6.1,>=3.4->seaborn) (1.17.0)
+Downloading fuzzywuzzy-0.18.0-py2.py3-none-any.whl (18 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.2-cp311-cp311-win_amd64.whl (214 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading huggingface_hub-2.3.0-py3-none-any.whl (855 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 855.2/855.2 kB 37.1 MB/s  0:00:00
+Downloading click-8.5.0-py3-none-any.whl (125 kB)
+Downloading hf_xet-1.7.0-cp38-abi3-win_amd64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 75.8 MB/s  0:00:00
+Downloading httpx2-2.16.0-py3-none-any.whl (97 kB)
+Downloading httpcore2-2.16.0-py3-none-any.whl (85 kB)
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading pyyaml-6.0.3-cp311-cp311-win_amd64.whl (158 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Installing collected packages: fuzzywuzzy, urllib3, truststore, pyyaml, idna, hf-xet, h11, click, charset_normalizer, certifi, requests, httpcore2, anyio, seaborn, httpx2, huggingface_hub
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+pytdc 1.1.15 requires accelerate==0.33.0, which is not installed.
+pytdc 1.1.15 requires cellxgene-census==1.15.0, which is not installed.
+pytdc 1.1.15 requires dataclasses<1.0,>=0.6, which is not installed.
+pytdc 1.1.15 requires datasets<2.20.0, which is not installed.
+pytdc 1.1.15 requires evaluate==0.4.2, which is not installed.
+pytdc 1.1.15 requires gget<1.0.0,>=0.28.4, which is not installed.
+pytdc 1.1.15 requires openpyxl<4.0.0,>=3.0.10, which is not installed.
+pytdc 1.1.15 requires pydantic<3.0.0,>=2.6.3, which is not installed.
+pytdc 1.1.15 requires tiledbsoma<2.0.0,>=1.7.2, which is not installed.
+pytdc 1.1.15 requires transformers<4.51.0,>=4.43.0, which is not installed.
+pytdc 1.1.15 requires huggingface_hub<1.0,>=0.20.3, but you have huggingface-hub 2.3.0 which is incompatible.
+pytdc 1.1.15 requires numpy<2.0.0,>=1.26.4, but you have numpy 2.4.6 which is incompatible.
+pytdc 1.1.15 requires rdkit<2024.3.1,>=2023.9.5, but you have rdkit 2026.9.1 which is incompatible.
+Successfully installed anyio-4.15.1 certifi-2026.10.23 charset_normalizer-3.5.2 click-8.5.0 fuzzywuzzy-0.18.0 h11-0.16.0 hf-xet-1.7.0 httpcore2-2.16.0 httpx2-2.16.0 huggingface_hub-2.3.0 idna-3.20 pyyaml-6.0.3 requests-2.34.2 seaborn-0.13.2 truststore-0.10.5 urllib3-2.8.0
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python -c "from tdc.multi_pred import DTI; print('TDC OK')"                                                                                                                   
+Traceback (most recent call last):                                  
+  File "<string>", line 1, in <module>                                    
+  File "C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages\tdc\multi_pred\__init__.py", line 15, in <module>
+    from .perturboutcome import PerturbOutcome                   
+  File "C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages\tdc\multi_pred\perturboutcome.py", line 13, in <module>
+    from .single_cell import CellXGeneTemplate                       
+  File "C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages\tdc\multi_pred\single_cell.py", line 3, in <module>
+    import tiledbsoma                                                   
+ModuleNotFoundError: No module named 'tiledbsoma'                         
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python -c "from src.data import load_data; d = load_data(); print(len(d.get_data()), 'rows OK')"
+Downloading...                                                                                                  
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 54.4M/54.4M [00:00<00:00, 88.7MiB/s]
+Loading...                                                                                            
+Done!                                                                                                                                                                                                                                                          
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+42236 rows OK
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/01_download_and_eda.py
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+Rows (drug-target pairs): 42236
+Unique drugs:   9887
+Unique targets: 1088
+pKd summary:
+count    42236.000000
+mean         5.798289
+std          1.353564
+min          2.000000
+25%          4.999996
+50%          4.999996
+75%          6.522734
+max         10.000000
+SMILES length   median/max: 55 / 914
+Protein length  median/max: 588 / 3969
+Rows per target  median/max: 14 / 532
+Rows per drug    median/max: 1 / 367
+
+Split check (cold-drug):
+ seed 0: train=29182 val=3876 test=9178 | test rows with a target unseen in train: 35
+ seed 1: train=28649 val=4594 test=8993 | test rows with a target unseen in train: 49
+ seed 2: train=32080 val=3856 test=6300 | test rows with a target unseen in train: 63
+ seed 3: train=27304 val=5348 test=9584 | test rows with a target unseen in train: 56
+ seed 4: train=29426 val=3879 test=8931 | test rows with a target unseen in train: 59
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/02_baselines.py
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+[global_mean seed 0] RMSE=1.339  MAE=1.085  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 0] RMSE=0.983  MAE=0.715  Pearson=0.681  Spearman=0.572  CI=0.761
+[global_mean seed 1] RMSE=1.310  MAE=1.063  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 1] RMSE=1.021  MAE=0.735  Pearson=0.628  Spearman=0.526  CI=0.732
+[global_mean seed 2] RMSE=1.415  MAE=1.127  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 2] RMSE=1.092  MAE=0.798  Pearson=0.634  Spearman=0.587  CI=0.733
+[global_mean seed 3] RMSE=1.285  MAE=1.046  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 3] RMSE=0.982  MAE=0.723  Pearson=0.644  Spearman=0.548  CI=0.743
+[global_mean seed 4] RMSE=1.323  MAE=1.083  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 4] RMSE=1.011  MAE=0.741  Pearson=0.646  Spearman=0.536  CI=0.739
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/03_xgboost.py --seeds 1
+Using params: {'max_depth': 8, 'learning_rate': 0.05, 'colsample_bytree': 0.5}
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+[xgboost seed 0] RMSE=0.933  MAE=0.709  Pearson=0.744  Spearman=0.639  CI=0.795
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/03_xgboost.py --tune
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+{'max_depth': 6, 'learning_rate': 0.05, 'colsample_bytree': 0.3} val RMSE 1.1061
+{'max_depth': 6, 'learning_rate': 0.05, 'colsample_bytree': 0.5} val RMSE 1.1245
+{'max_depth': 6, 'learning_rate': 0.1, 'colsample_bytree': 0.3} val RMSE 1.1270
+{'max_depth': 6, 'learning_rate': 0.1, 'colsample_bytree': 0.5} val RMSE 1.1272
+{'max_depth': 8, 'learning_rate': 0.05, 'colsample_bytree': 0.3} val RMSE 1.1127
+{'max_depth': 8, 'learning_rate': 0.05, 'colsample_bytree': 0.5} val RMSE 1.0812
+{'max_depth': 8, 'learning_rate': 0.1, 'colsample_bytree': 0.3} val RMSE 1.0938
+{'max_depth': 8, 'learning_rate': 0.1, 'colsample_bytree': 0.5} val RMSE 1.1115
+{'max_depth': 10, 'learning_rate': 0.05, 'colsample_bytree': 0.3} val RMSE 1.0699
+{'max_depth': 10, 'learning_rate': 0.05, 'colsample_bytree': 0.5} val RMSE 1.0740
+{'max_depth': 10, 'learning_rate': 0.1, 'colsample_bytree': 0.3} val RMSE 1.1068
+{'max_depth': 10, 'learning_rate': 0.1, 'colsample_bytree': 0.5} val RMSE 1.0936
+BEST: {'max_depth': 10, 'learning_rate': 0.05, 'colsample_bytree': 0.3} 1.0699363420816257
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/03_xgboost.py
+Using params: {'max_depth': 10, 'learning_rate': 0.05, 'colsample_bytree': 0.3}
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+[xgboost seed 0] RMSE=0.925  MAE=0.706  Pearson=0.755  Spearman=0.648  CI=0.800
+[xgboost seed 1] RMSE=0.985  MAE=0.797  Pearson=0.701  Spearman=0.569  CI=0.756
+[xgboost seed 2] RMSE=0.958  MAE=0.731  Pearson=0.736  Spearman=0.647  CI=0.764
+[xgboost seed 3] RMSE=0.972  MAE=0.766  Pearson=0.686  Spearman=0.580  CI=0.759
+[xgboost seed 4] RMSE=0.936  MAE=0.756  Pearson=0.744  Spearman=0.647  CI=0.794
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> ^C
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/02_baselines.py
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+[global_mean seed 0] RMSE=1.339  MAE=1.085  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 0] RMSE=0.983  MAE=0.715  Pearson=0.681  Spearman=0.572  CI=0.761
+[global_mean seed 1] RMSE=1.310  MAE=1.063  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 1] RMSE=1.021  MAE=0.735  Pearson=0.628  Spearman=0.526  CI=0.732
+[global_mean seed 2] RMSE=1.415  MAE=1.127  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 2] RMSE=1.092  MAE=0.798  Pearson=0.634  Spearman=0.587  CI=0.733
+[global_mean seed 3] RMSE=1.285  MAE=1.046  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 3] RMSE=0.982  MAE=0.723  Pearson=0.644  Spearman=0.548  CI=0.743
+[global_mean seed 4] RMSE=1.323  MAE=1.083  Pearson=nan  Spearman=nan  CI=0.500
+[target_mean seed 4] RMSE=1.011  MAE=0.741  Pearson=0.646  Spearman=0.536  CI=0.739
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/05_aggregate_results.py
+      model  n_seeds          RMSE           MAE       Pearson      Spearman            CI RMSE 95% CI (seed 0, bootstrap)
+global_mean        5 1.334 ± 0.049 1.081 ± 0.030           n/a           n/a 0.500 ± 0.000                  [1.318, 1.359]
+target_mean        5 1.018 ± 0.045 0.742 ± 0.033 0.647 ± 0.021 0.554 ± 0.025 0.742 ± 0.012                  [0.963, 1.002]
+    xgboost        5 0.955 ± 0.025 0.751 ± 0.035 0.724 ± 0.029 0.618 ± 0.040 0.775 ± 0.021                  [0.906, 0.942]
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+2.14.1+cpu False
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> pip uninstall torch -y
+>> pip install torch --index-url https://download.pytorch.org/whl/cu128
+Found existing installation: torch 2.14.1
+Uninstalling torch-2.14.1:
+  Successfully uninstalled torch-2.14.1
+Looking in indexes: https://download.pytorch.org/whl/cu128
+Collecting torch
+  Downloading torch-2.11.0%2Bcu128-cp311-cp311-win_amd64.whl.metadata (29 kB)
+Requirement already satisfied: filelock in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (4.2.4)
+Requirement already satisfied: typing-extensions>=4.10.0 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (4.16.0)
+Requirement already satisfied: setuptools<82 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (79.0.1)
+Requirement already satisfied: sympy>=1.13.3 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (3.6.1)
+Requirement already satisfied: jinja2 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from torch) (2026.9.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from sympy>=1.13.3->torch) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in C:\Users\liamd\OneDrive\Desktop\FINAL\.venv\Lib\site-packages (from jinja2->torch) (3.0.4)
+Downloading torch-2.11.0%2Bcu128-cp311-cp311-win_amd64.whl (2753.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 GB ?  0:01:33
+Installing collected packages: torch
+Successfully installed torch-2.11.0+cu128
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0)); x=torch.randn(1000,1000,device='cuda'); print((x@x).sum().item())"
+True NVIDIA GeForce RTX 5090
+-6423.4560546875
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/04_deepdta.py --seeds 1 --epochs 2
+device: cuda
+=== seed 0 ===
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+  epoch   0  val RMSE 1.2958
+  epoch   1  val RMSE 1.2388
+[deepdta seed 0] RMSE=1.148  MAE=0.874  Pearson=0.527  Spearman=0.468  CI=0.709
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/04_deepdta.py
+device: cuda
+=== seed 0 ===
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+  epoch   0  val RMSE 1.2952
+  epoch   1  val RMSE 1.2371
+  epoch   2  val RMSE 1.1865
+  epoch   3  val RMSE 1.2167
+  epoch   4  val RMSE 1.2166
+  epoch   5  val RMSE 1.2297
+  epoch   6  val RMSE 1.3641
+  epoch   7  val RMSE 1.2043
+  epoch   8  val RMSE 1.2578
+  epoch   9  val RMSE 1.3594
+  epoch  10  val RMSE 1.1990
+  epoch  11  val RMSE 1.2604
+  epoch  12  val RMSE 1.2553
+  early stopping
+[deepdta seed 0] RMSE=1.087  MAE=0.849  Pearson=0.610  Spearman=0.538  CI=0.742
+=== seed 1 ===
+  epoch   0  val RMSE 1.2330
+  epoch   1  val RMSE 1.1219
+  epoch   2  val RMSE 1.0802
+  epoch   3  val RMSE 1.0761
+  epoch   4  val RMSE 1.0590
+  epoch   5  val RMSE 1.1419
+  epoch   6  val RMSE 1.0564
+  epoch   7  val RMSE 1.0660
+  epoch   8  val RMSE 1.0485
+  epoch   9  val RMSE 1.1393
+  epoch  10  val RMSE 1.0694
+  epoch  11  val RMSE 1.0742
+  epoch  12  val RMSE 1.1196
+  epoch  13  val RMSE 1.1476
+  epoch  14  val RMSE 1.0919
+  epoch  15  val RMSE 1.1117
+  epoch  16  val RMSE 1.0920
+  epoch  17  val RMSE 1.1144
+  epoch  18  val RMSE 1.1336
+  early stopping
+[deepdta seed 1] RMSE=1.150  MAE=0.865  Pearson=0.534  Spearman=0.495  CI=0.720
+=== seed 2 ===
+  epoch   0  val RMSE 1.2067
+  epoch   1  val RMSE 1.1343
+  epoch   2  val RMSE 1.2164
+  epoch   3  val RMSE 1.1416
+  epoch   4  val RMSE 1.1241
+  epoch   5  val RMSE 1.1618
+  epoch   6  val RMSE 1.1678
+  epoch   7  val RMSE 1.1314
+  epoch   8  val RMSE 1.1941
+  epoch   9  val RMSE 1.1381
+  epoch  10  val RMSE 1.2664
+  epoch  11  val RMSE 1.0861
+  epoch  12  val RMSE 1.2379
+  epoch  13  val RMSE 1.2243
+  epoch  14  val RMSE 1.1054
+  epoch  15  val RMSE 1.2325
+  epoch  16  val RMSE 1.2379
+  epoch  17  val RMSE 1.2003
+  epoch  18  val RMSE 1.2118
+  epoch  19  val RMSE 1.1662
+  epoch  20  val RMSE 1.1065
+  epoch  21  val RMSE 1.3447
+  early stopping
+[deepdta seed 2] RMSE=1.056  MAE=0.770  Pearson=0.682  Spearman=0.628  CI=0.753
+=== seed 3 ===
+  epoch   0  val RMSE 1.1574
+  epoch   1  val RMSE 1.2424
+  epoch   2  val RMSE 1.0518
+  epoch   3  val RMSE 1.0330
+  epoch   4  val RMSE 1.0923
+  epoch   5  val RMSE 1.0285
+  epoch   6  val RMSE 1.0979
+  epoch   7  val RMSE 1.2306
+  epoch   8  val RMSE 1.1210
+  epoch   9  val RMSE 1.0478
+  epoch  10  val RMSE 1.0484
+  epoch  11  val RMSE 1.0516
+  epoch  12  val RMSE 1.0511
+  epoch  13  val RMSE 1.0657
+  epoch  14  val RMSE 1.2156
+  epoch  15  val RMSE 1.1167
+  early stopping
+[deepdta seed 3] RMSE=1.134  MAE=0.891  Pearson=0.530  Spearman=0.501  CI=0.719
+=== seed 4 ===
+  epoch   0  val RMSE 1.3421
+  epoch   1  val RMSE 1.2872
+  epoch   2  val RMSE 1.3017
+  epoch   3  val RMSE 1.1929
+  epoch   4  val RMSE 1.2646
+  epoch   5  val RMSE 1.3239
+  epoch   6  val RMSE 1.2813
+  epoch   7  val RMSE 1.1467
+  epoch   8  val RMSE 1.3466
+  epoch   9  val RMSE 1.3461
+  epoch  10  val RMSE 1.2873
+  epoch  11  val RMSE 1.2298
+  epoch  12  val RMSE 1.2375
+  epoch  13  val RMSE 1.3147
+  epoch  14  val RMSE 1.3017
+  epoch  15  val RMSE 1.4039
+  epoch  16  val RMSE 1.3369
+  epoch  17  val RMSE 1.5800
+  early stopping
+[deepdta seed 4] RMSE=1.013  MAE=0.737  Pearson=0.651  Spearman=0.583  CI=0.764
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/05_aggregate_results.py
+      model  n_seeds          RMSE           MAE       Pearson      Spearman            CI RMSE 95% CI (seed 0, bootstrap)
+global_mean        5 1.334 ± 0.049 1.081 ± 0.030           n/a           n/a 0.500 ± 0.000                  [1.318, 1.359]
+target_mean        5 1.018 ± 0.045 0.742 ± 0.033 0.647 ± 0.021 0.554 ± 0.025 0.742 ± 0.012                  [0.963, 1.002]
+    xgboost        5 0.955 ± 0.025 0.751 ± 0.035 0.724 ± 0.029 0.618 ± 0.040 0.775 ± 0.021                  [0.906, 0.942]
+    deepdta        5 1.088 ± 0.056 0.822 ± 0.066 0.601 ± 0.068 0.549 ± 0.056 0.740 ± 0.020                  [1.068, 1.104]
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> python scripts/06_figures.py
+Found local copy...
+Loading...
+Done!
+The scale is in original affinity scale, so we will take the minimum!
+The original data has been updated!
+To log space...
+Substructure drawing skipped: Image data of dtype <U5095 cannot be converted to float
+Figures written to C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti\figures
+(.venv) PS C:\Users\liamd\OneDrive\Desktop\FINAL\bindingdb-dti> 

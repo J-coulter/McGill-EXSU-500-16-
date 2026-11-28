@@ -1,8 +1,9 @@
 # Deploying the demonstration interface
 
-The interface is a Gradio app. It needs `deployment/app.py`,
-`deployment/requirements.txt`, `src/features.py` and the trained artefacts in
-`artifacts/`.
+The interface is a Gradio app that runs the team's own trained model. It needs
+`deployment/app.py`, `deployment/requirements.txt`,
+`deployment/target_support.json`, `src/features.py`, and from `results/`:
+`xgb_seed0.json`, `rmse_by_target_size.csv` and `summary.csv`.
 
 ## Run it locally
 
@@ -11,17 +12,15 @@ pip install -r deployment/requirements.txt
 python deployment/app.py          # serves on http://127.0.0.1:7860
 ```
 
-## Retrain from scratch
+## Retrain the model it serves
 
 ```bash
-python -m src.train --data-dir data --out artifacts
+python scripts/03_xgboost.py      # writes results/xgb_seed0.json
+python scripts/05_aggregate_results.py
 ```
 
-This downloads BindingDB_Kd through Therapeutics Data Commons (or directly from
-the same Harvard Dataverse file if PyTDC will not install), applies the
-cold-drug split with split seed 42, trains five seeds, and writes
-`artifacts/model_seed*.json` and `artifacts/metrics.json`. Expect roughly ten
-minutes on a laptop.
+The app picks up the new `results/xgb_seed0.json` on its next start; no change
+to `deployment/` is needed.
 
 ## Deploy to Hugging Face Spaces (free CPU tier)
 
@@ -34,10 +33,12 @@ minutes on a laptop.
 ```bash
 git clone https://huggingface.co/spaces/<user>/<space-name> space && cd space
 cp ../deployment/app.py ../deployment/requirements.txt .
+cp ../deployment/target_support.json .
 cp ../deployment/README.md README.md
-mkdir -p src artifacts
+mkdir -p src results
 cp ../src/features.py src/
-cp ../artifacts/model_seed*.json ../artifacts/metrics.json artifacts/
+cp ../results/xgb_seed0.json ../results/rmse_by_target_size.csv \
+   ../results/summary.csv results/
 git add -A && git commit -m "Deploy binding-affinity prototype" && git push
 ```
 
@@ -50,3 +51,15 @@ A free Space is paused after about 48 hours with no visitors and resumes when
 someone opens its URL, so the link keeps working. Hugging Face emails the owner
 if a Space is to be archived for long inactivity; visiting the URL clears that.
 Keep the account's email address current and do not delete the Space.
+
+### What `target_support.json` is
+
+A lookup from a SHA-1 prefix of each protein sequence in BindingDB_Kd to the
+number of drug pairs the dataset holds for it. The interface uses it to say
+which error bucket in `results/rmse_by_target_size.csv` applies to the query
+target, so the confidence interval reflects how well represented that target
+is. It stores no sequences, only hashes and counts. Regenerate it with:
+
+```bash
+python deployment/build_target_support.py
+```
