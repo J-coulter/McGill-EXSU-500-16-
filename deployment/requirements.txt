@@ -1,6 +1,9 @@
-# Pinned to the versions the deployed interface was verified against.
-streamlit==1.52.2
-xgboost==3.4.1
-rdkit==2026.9.2
-numpy==2.5.3
-pandas==3.0.5
+# Dependencies for the deployed interface (deployment/streamlit_app.py).
+# Lower bounds rather than exact pins: Streamlit Community Cloud resolves these
+# against its own Python version, and exact pins of very recent releases failed
+# to install there. pandas is deliberately absent -- it is used only by the
+# offline build_target_support.py script, not by the app.
+streamlit>=1.40
+xgboost>=2.0,<4
+rdkit>=2024.3
+numpy>=1.26
