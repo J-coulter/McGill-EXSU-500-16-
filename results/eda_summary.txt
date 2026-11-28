@@ -1,0 +1,23 @@
+Rows (drug-target pairs): 42236
+Unique drugs:   9887
+Unique targets: 1088
+pKd summary:
+count    42236.000000
+mean         5.798289
+std          1.353564
+min          2.000000
+25%          4.999996
+50%          4.999996
+75%          6.522734
+max         10.000000
+SMILES length   median/max: 55 / 914
+Protein length  median/max: 588 / 3969
+Rows per target  median/max: 14 / 532
+Rows per drug    median/max: 1 / 367
+
+Split check (cold-drug):
+ seed 0: train=29182 val=3876 test=9178 | test rows with a target unseen in train: 35
+ seed 1: train=28649 val=4594 test=8993 | test rows with a target unseen in train: 49
+ seed 2: train=32080 val=3856 test=6300 | test rows with a target unseen in train: 63
+ seed 3: train=27304 val=5348 test=9584 | test rows with a target unseen in train: 56
+ seed 4: train=29426 val=3879 test=8931 | test rows with a target unseen in train: 59

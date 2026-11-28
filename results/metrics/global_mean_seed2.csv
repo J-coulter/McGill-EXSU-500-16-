@@ -1,0 +1,2 @@
+model,seed,RMSE,MAE,Pearson,Spearman,CI
+global_mean,2,1.4154243423624275,1.1271920875415444,,,0.5
