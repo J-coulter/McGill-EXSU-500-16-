@@ -54,7 +54,12 @@ Push the new `results/` files and the deployed app picks them up.
 ### What `target_support.json` is
 
 A lookup from a SHA-1 prefix of each protein sequence in BindingDB_Kd to the
-number of drug pairs the dataset holds for it. The interface uses it to decide
+number of drug pairs the dataset holds for it. The counts are approximate: they
+are taken from the raw BindingDB_Kd table rather than from the harmonised
+frame the training scripts build, so a target's count can be a little higher
+than the number of pairs the model actually trained on. That only matters if a
+target sits near a bucket boundary, and the interface says "roughly" for this
+reason. The interface uses it to decide
 which error bucket in `results/rmse_by_target_size.csv` applies to the query
 target, so the confidence interval reflects how well represented that target
 is. It stores no sequences, only hashes and counts. Regenerate it with:
