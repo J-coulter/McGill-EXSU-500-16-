@@ -147,7 +147,14 @@ Optional: `python scripts/07_predict.py --demo` predicts 8 seed-0 test pairs; `-
 ## Model card, contributions and AI use
 
 - Model card for the best model (XGBoost): see [MODEL_CARD.md](MODEL_CARD.md).
-- CRediT contribution statement: <add>
+- CRediT contribution statement:
+-  J. Arcuri: Methodology, Software, Writing – original draft preparation. 
+
+H. Alhaj Arhayem: Conceptualization, Investigation, Writing – original draft preparation, Writing-review & editing. 
+
+L. Daigle: Methodology, Software, Writing – original draft. 
+
+M. Glavac: Conceptualization, Project administration, Visualization, Writing – original draft preparation, Writing – review & editing. 
 - Use of Generative AI statement: <add. Describe where Claude was used, including code generation, debugging, environment setup, analysis scripts and drafting, and who did what>
 
 ## Data source
