@@ -148,7 +148,7 @@ Optional: `python scripts/07_predict.py --demo` predicts 8 seed-0 test pairs; `-
 
 - Model card for the best model (XGBoost): see [MODEL_CARD.md](MODEL_CARD.md).
 - CRediT contribution statement: see [CRediT Contribution Statement.md](CRediT%20Contribution%20Statement.md).
-- Generative AI use statement: see [AI_USE_STATEMENT.md](AI_USE_STATEMENT.md).
+- Generative AI use statement: see [Use of Generative AI Statement.md](Use%20of%20Generative%20AI%20Statement.md).
 ## Data source
 
 - [BindingDB](https://www.bindingdb.org/rwd/bind/index.jsp)
