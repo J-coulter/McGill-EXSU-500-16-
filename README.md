@@ -4,8 +4,6 @@ Applications of Artificial Intelligence in Experimental Surgery — Drug Develop
 
 > **Course prototype for research and educational purposes. Not a medical device. Not for clinical use or real drug-development decisions.**
 
-**Team:** <names> · **Roles:** data lead: <name> · modelling lead: <name> · interface lead: <name> · writing lead: <name>
-
 ## Project overview
 
 We predict the binding affinity (pKd) of a small molecule to a protein target from the molecule's SMILES string and the target's amino-acid sequence, to help prioritise compounds before laboratory screening.
