@@ -138,9 +138,18 @@ python scripts/06_figures.py
 
 Optional: `python scripts/07_predict.py --demo` predicts 8 seed-0 test pairs; `--smiles "..." --protein "..."` predicts for your own pair. `scripts/08_censoring_analysis.py` and `scripts/09_dataset_numbers.py` produce the analyses cited above.
 
-## Interface
+## Interactive Prototype (Interface)
 
-<None built / URL if deployed.> Any interface must display the prototype notice above.
+An interactive web-based application was developed using Streamlit to 
+demonstrate the practical application of machine learning models for 
+drug–target binding affinity prediction. The prototype provides a 
+user-friendly interface for exploring predicted binding affinities 
+between drug molecules and protein targets.
+
+For further information and access to the application, please refer to:
+
+- [Interactive Prototype (Interface)](Interactive%20Prototype%20%28Interface%29.md)
+
 
 ## Model card, contributions and AI use
 
